@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install MonoLinux</title>
+  <meta name="description" content="How to install MonoLinux in a virtual machine, on a PC from a USB stick, or on the Arduino UNO Q.">
+  <meta name="theme-color" content="#0c0e1a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="install">
+  <header id="site-header"></header>
+
+  <main class="wrap">
+    <div class="docs">
+      <aside class="sidebar" aria-label="On this page">
+        <h4>Install guide</h4>
+        <a href="#before">Before you start</a>
+        <a href="#vm">In a virtual machine</a>
+        <a href="#pc">On a real PC (USB stick)</a>
+        <a href="#unoq">On the Arduino UNO Q</a>
+        <h4>Setup</h4>
+        <a href="#setup">The setup, step by step</a>
+        <a href="#after">After installing</a>
+        <a href="#problems">Something went wrong?</a>
+      </aside>
+
+      <article class="prose">
+        <h1>Install <span class="grad-text">MonoLinux</span></h1>
+        <p class="lead">Try it safely in a virtual machine, put it on a real computer, or flash it onto an Arduino UNO Q. Setup is the same everywhere.</p>
+
+        <h2 id="before">Before you start</h2>
+        <ul>
+          <li><a href="download.html">Download</a> the right file: <b>ARM</b> for Apple Silicon Macs, <b>PC</b> for Intel/AMD computers, <b>Arduino UNO Q</b> for the board.</li>
+          <li>For the <b>Desktop</b> edition, have an internet connection ready (cable or Wi-Fi). The Console edition installs without internet.</li>
+          <li>Installing on a real disk <b>erases that disk</b>. Back up anything you need first, or use a virtual machine.</li>
+        </ul>
+
+        <h2 id="vm">In a virtual machine (easiest)</h2>
+        <p>A virtual machine runs MonoLinux in a window on your computer. Nothing on your computer gets changed.</p>
+
+        <div data-tabs>
+          <div class="tabs" role="tablist">
+            <button class="tab" data-tab="utm" role="tab">Mac (UTM)</button>
+            <button class="tab" data-tab="vbox" role="tab">Windows / Linux (VirtualBox)</button>
+          </div>
+          <div class="tab-panel" data-panel="utm" role="tabpanel">
+            <ol class="steps">
+              <li><strong>Install UTM</strong>Get it free from <a href="https://mac.getutm.app" target="_blank" rel="noopener">mac.getutm.app</a>.</li>
+              <li><strong>Create a new VM</strong>Click <b>+</b> → <b>Virtualize</b> → <b>Linux</b>.</li>
+              <li><strong>Pick the ISO</strong>Under "Boot ISO Image" choose <code>monolinux-0.2-aarch64.iso</code>.</li>
+              <li><strong>Memory and disk</strong>Give it at least <b>2048 MB</b> memory and a <b>16 GB</b> disk (Console works with less).</li>
+              <li><strong>Start it</strong>Press play. MonoLinux boots straight into setup. <a href="#setup">See the setup steps.</a></li>
+              <li><strong>Remove the ISO after installing</strong>When setup is finished, shut down, clear the CD drive in the VM's settings, and start it again.</li>
+            </ol>
+          </div>
+          <div class="tab-panel" data-panel="vbox" role="tabpanel">
+            <ol class="steps">
+              <li><strong>Install VirtualBox</strong>Get it free from <a href="https://www.virtualbox.org" target="_blank" rel="noopener">virtualbox.org</a>.</li>
+              <li><strong>Create a new VM</strong>Click <b>New</b>, name it MonoLinux, type <b>Linux</b>, version <b>Other Linux (64-bit)</b>, and pick <code>monolinux-0.2-x86_64.iso</code> as the ISO image.</li>
+              <li><strong>Turn on EFI</strong>In the VM's settings → System, tick <b>Enable EFI</b> (recommended).</li>
+              <li><strong>Memory and disk</strong>At least <b>2048 MB</b> memory and a <b>16 GB</b> disk.</li>
+              <li><strong>Start it</strong>MonoLinux boots into setup. <a href="#setup">See the setup steps.</a></li>
+              <li><strong>Remove the ISO after installing</strong>Shut down, remove the disc under Settings → Storage, and start again.</li>
+            </ol>
+          </div>
+        </div>
+
+        <h2 id="pc">On a real PC (USB stick)</h2>
+        <div class="notice"><strong>This erases the disk you install to.</strong> Back up first. Installing next to Windows (dual boot) is not supported yet.</div>
+        <ol class="steps" style="margin-top:22px">
+          <li><strong>Get a USB stick</strong>1 GB or bigger. It will be wiped.</li>
+          <li><strong>Write the ISO to it</strong>Use <a href="https://etcher.balena.io" target="_blank" rel="noopener">balenaEtcher</a> (Windows, Mac, Linux) or <a href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a> (Windows). Choose the MonoLinux ISO, choose the USB stick, and click Flash.</li>
+          <li><strong>Boot from the USB stick</strong>Plug it into the PC, turn it on, and press the boot menu key. It's usually <kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>F10</kbd> or <kbd>Esc</kbd>, and the screen often shows which one. Pick the USB stick.</li>
+          <li><strong>Secure Boot</strong>If the PC refuses to start it, turn off <b>Secure Boot</b> in the BIOS/UEFI settings.</li>
+          <li><strong>Run setup</strong>Follow <a href="#setup">the setup steps</a>, then unplug the USB stick when it restarts.</li>
+        </ol>
+
+        <h2 id="unoq">On the Arduino UNO Q <span class="badge badge-amber">Experimental</span></h2>
+        <p>The UNO Q edition replaces Arduino's Debian system on the board. It keeps Arduino's own kernel and firmware, so Wi-Fi and the board's hardware keep working.</p>
+        <div class="notice"><strong>This replaces everything on the board.</strong> You can always go back by flashing Arduino's official image the same way.</div>
+        <ol class="steps" style="margin-top:22px">
+          <li><strong>Get the flasher</strong>Download <b>arduino-flasher-cli</b> from Arduino's documentation for the UNO Q.</li>
+          <li><strong>Unpack the MonoLinux image</strong>Unpack <code>monolinux-0.2-unoq.tar.zst</code> into a folder. It needs about 10 GB of free space once unpacked.</li>
+          <li><strong>Put the board in flashing (EDL) mode</strong>With the board unplugged, connect the two pins marked <b>USB_BOOT</b> and <b>GND</b> on the <b>JCTL</b> header with a jumper. Plug in the USB-C cable, wait 3 seconds, then remove the jumper. Check Arduino's pinout for your board before you do this.</li>
+          <li><strong>Flash it</strong>
+            <div class="code"><pre><span class="p">$ </span>./arduino-flasher-cli flash unoq ./monolinux-0.2-unoq</pre></div>
+            Say <b>no</b> if it asks whether to keep user data.
+          </li>
+          <li><strong>Connect to the board</strong>After it restarts, open a terminal on your computer and connect over the USB-C cable:
+            <div class="code"><pre><span class="p">$ </span>screen /dev/tty.usbmodem* 115200</pre></div>
+            Press <kbd>Enter</kbd>. Setup asks for your Wi-Fi network. You can also use a USB-C hub with a monitor and keyboard. To leave screen, press <kbd>Ctrl</kbd>+<kbd>A</kbd>, then <kbd>K</kbd>, then <kbd>Y</kbd>.
+          </li>
+        </ol>
+        <p>More in the wiki: <a href="wiki.html#unoq">MonoLinux on the Arduino UNO Q</a>.</p>
+
+        <h2 id="setup">The setup, step by step</h2>
+        <p>MonoLinux starts with a menu: <b>Install MonoLinux</b>, <b>Open a shell</b> (try it without installing), <b>Reboot</b> and <b>Power off</b>. Pick a number and press <kbd>Enter</kbd>. Pressing <kbd>Enter</kbd> on its own picks the <i>[default]</i> answer.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Step</th><th>What to do</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Keyboard</td><td>Choose your keyboard layout (US, UK, German, French, Polish, Spanish, Italian).</td></tr>
+              <tr><td>2</td><td>Language</td><td>Choose the system language.</td></tr>
+              <tr><td>3</td><td>Timezone</td><td>Choose where you are, so the clock is right.</td></tr>
+              <tr><td>4</td><td>Computer name</td><td>A name for this computer on your network, like <code>mono-pc</code>.</td></tr>
+              <tr><td>5</td><td>Root password</td><td>The password for the administrator account. <b>Write it down.</b></td></tr>
+              <tr><td>6</td><td>User account</td><td>Your own username and password. Say yes to "administrator" to be allowed to use <code>doas</code>.</td></tr>
+              <tr><td>7</td><td>Network</td><td>Cable is set up automatically. On Wi-Fi, pick your network from the list and type the password.</td></tr>
+              <tr><td>8</td><td>Edition</td><td><b>Console</b> or <b>Desktop</b>.</td></tr>
+              <tr><td>9</td><td>Disk</td><td>Choose the disk to install to. <b>It will be erased.</b> (Skipped on the UNO Q.)</td></tr>
+              <tr><td>10</td><td>Software</td><td>Pick extra software, check the summary, and start the install.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>When it says <b>Setup complete!</b>, the computer restarts into your new MonoLinux.</p>
+
+        <h2 id="after">After installing</h2>
+        <ul>
+          <li>Log in with the username and password you made.</li>
+          <li>Try <code>sysinfo</code> to see your system, or <code>doom</code> for a game.</li>
+          <li>Install software with <code>doas apk add &lt;name&gt;</code>, or open <b>MonoStore</b> on the Desktop edition.</li>
+          <li>Keep everything up to date:</li>
+        </ul>
+        <div class="code"><pre><span class="p">$ </span>doas apk update &amp;&amp; doas apk upgrade</pre></div>
+        <p>Then explore the <a href="wiki.html">wiki</a>.</p>
+
+        <h2 id="problems">Something went wrong?</h2>
+        <ul>
+          <li><b>The VM boots to a black screen or a firmware shell:</b> make sure the ISO is attached and the VM uses UEFI.</li>
+          <li><b>The VM boots into setup again after installing:</b> remove the ISO from the VM's CD drive.</li>
+          <li><b>No internet in setup:</b> check the cable, or pick Wi-Fi and retype the password. The Console edition can install offline.</li>
+        </ul>
+        <p>Still stuck? See <a href="wiki.html#troubleshooting">Troubleshooting</a> or <a href="community.html">ask the community</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MonoLinux: a simple, friendly Linux</title>
+  <meta name="description" content="MonoLinux is a small, friendly Linux built on Alpine. Console or desktop, an app store, Flathub, Linux containers, and it even runs on the Arduino UNO Q.">
+  <meta property="og:title" content="MonoLinux">
+  <meta property="og:description" content="A simple, friendly Linux built on Alpine.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="theme-color" content="#0c0e1a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <a class="eyebrow" href="download.html"><span class="tag">NEW</span> Version 0.2 is out, now on the Arduino UNO Q →</a>
+          <h1>Linux that's <span class="grad-text">simple</span>,<br>small and yours.</h1>
+          <p class="lead">MonoLinux is a friendly operating system built on Alpine Linux. It boots fast, sets itself up in a few questions, and grows with you, from a plain terminal to a full desktop with an app store.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-lg" href="download.html">Download MonoLinux</a>
+            <a class="btn btn-lg" href="install.html">How to install</a>
+          </div>
+          <div class="meta"><span>Free and open</span><span>About 200 MB</span><span>ARM and Intel/AMD</span></div>
+        </div>
+
+        <div class="terminal" aria-label="MonoLinux starting up">
+          <div class="bar"><i></i><i></i><i></i><span>monolinux: tty1</span></div>
+<pre id="boot"><span class="t-pink">    __  __                   _     _
+   |  \/  | ___  _ __   ___ | |   (_)_ __  _   ___  __
+   | |\/| |/ _ \| '_ \ / _ \| |   | | '_ \| | | \ \/ /
+   | |  | | (_) | | | | (_) | |___| | | | | |_| |&gt;  &lt;
+   |_|  |_|\___/|_| |_|\___/|_____|_|_| |_|\__,_/_/\_\</span>
+
+<span class="t-dim">[</span> <span class="t-ok">OK</span> <span class="t-dim">]</span> Started device manager
+<span class="t-dim">[</span> <span class="t-ok">OK</span> <span class="t-dim">]</span> Mounted file systems
+<span class="t-dim">[</span> <span class="t-ok">OK</span> <span class="t-dim">]</span> Connected to Wi-Fi
+<span class="t-dim">[</span> <span class="t-ok">OK</span> <span class="t-dim">]</span> Started MonoLinux 0.2
+
+<span class="t-cyan">&lt;C:ROOT ~&gt;</span> sysinfo
+  <span class="t-bold">OS</span>       MonoLinux 0.2
+  <span class="t-bold">Kernel</span>   Linux aarch64
+  <span class="t-bold">Memory</span>   104 MB / 2 GB
+<span class="t-cyan">&lt;C:ROOT ~&gt;</span> <span class="cursor"></span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Why MonoLinux</div>
+          <h2>Everything you need, nothing you don't</h2>
+          <p>Start small and add what you want. MonoLinux keeps things easy to understand without hiding what's going on.</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><div class="icon">⚡</div><h3>Tiny and fast</h3><p>Built on Alpine Linux. The whole system is about 200 MB and idles at around 100 MB of memory, so it flies even on old or small hardware.</p></div>
+          <div class="card reveal"><div class="icon">🧭</div><h3>Guided setup</h3><p>A friendly setup walks you through keyboard, language, Wi-Fi, your account and your disk. No config files needed to get going.</p></div>
+          <div class="card reveal"><div class="icon">🛍️</div><h3>MonoStore</h3><p>Install apps with a click. MonoStore covers MonoLinux packages and thousands of apps from Flathub.</p></div>
+          <div class="card reveal"><div class="icon">📦</div><h3>Run apps from other distros</h3><p>Got a <code>.deb</code> made for Ubuntu? <code>mono-deb</code> installs it in a container. Need another distro? Make a Linux box with distrobox.</p></div>
+          <div class="card reveal"><div class="icon">🎮</div><h3>Games too</h3><p>Play Freedoom with one command (<code>doom</code>), and try Steam on ARM through the FEX translator (experimental).</p></div>
+          <div class="card reveal"><div class="icon">🔌</div><h3>Runs on the Arduino UNO Q</h3><p>A special edition flashes onto the Arduino UNO Q board, with Wi-Fi setup and a console over the USB-C cable.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Two editions, one download</div>
+          <h2>Pick your style during setup</h2>
+          <p>Both editions come from the same download. Setup asks which one you want, and you can add the desktop later.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card card-glow edition reveal">
+            <span class="badge badge-cyan">Edition 1</span>
+            <h3>Console</h3>
+            <p class="muted">A clean, fast terminal system. Great for learning Linux, servers, old computers and small boards.</p>
+            <ul>
+              <li>Boots in seconds, uses very little memory</li>
+              <li>Python, Git, Vim, htop and more, one command away</li>
+              <li><code>sysinfo</code>, <code>doom</code> and other MonoLinux commands</li>
+              <li>Works without internet</li>
+            </ul>
+            <div class="spec">recommended: 512 MB RAM · 2 GB disk</div>
+          </div>
+          <div class="card card-glow edition reveal">
+            <span class="badge badge-pink">Edition 2</span>
+            <h3>Desktop</h3>
+            <p class="muted">A polished XFCE desktop with a top bar and a dock, plus everything from Console.</p>
+            <ul>
+              <li>MonoStore app store with Flathub built in</li>
+              <li>Sound and Wi-Fi settings in the top bar</li>
+              <li>Linux containers and <code>.deb</code> support</li>
+              <li>Steam (on ARM through FEX, experimental)</li>
+            </ul>
+            <div class="spec">recommended: 2 GB RAM · 8 GB disk · internet during setup</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Get started</div>
+          <h2>Up and running in 3 steps</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card reveal"><span class="badge">Step 1</span><h3>Download</h3><p>Grab the file for your computer: ARM, Intel/AMD, or the Arduino UNO Q.</p><p style="margin-top:14px"><a href="download.html">Downloads →</a></p></div>
+          <div class="card reveal"><span class="badge">Step 2</span><h3>Boot it</h3><p>Start it in a virtual machine like UTM or VirtualBox, or write it to a USB stick.</p><p style="margin-top:14px"><a href="install.html">Install guide →</a></p></div>
+          <div class="card reveal"><span class="badge">Step 3</span><h3>Answer a few questions</h3><p>Setup does the rest. Then explore the wiki and share what you make.</p><p style="margin-top:14px"><a href="wiki.html">Open the wiki →</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta reveal">
+          <h2>Made something cool with MonoLinux?</h2>
+          <p>Share your mods, apps and guides with everyone, or ask for help. Sign in with Discord or Google and post in seconds.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-lg" href="community.html">Visit the community</a>
+            <a class="btn btn-lg" id="cta-discord" href="#" target="_blank" rel="noopener" hidden>Join the Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    if (MONO.discord) { const a = document.getElementById("cta-discord"); a.href = MONO.discord; a.hidden = false; }
+  </script>
+</body>
+</html>

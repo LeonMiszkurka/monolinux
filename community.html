@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community · MonoLinux</title>
+  <meta name="description" content="Mods, apps, guides and help from the MonoLinux community.">
+  <meta name="theme-color" content="#0c0e1a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="community">
+  <header id="site-header"></header>
+
+  <main class="wrap" style="max-width:920px">
+    <div class="page-head" style="padding-bottom:20px">
+      <h1>The <span class="grad-text">community</span></h1>
+      <p>Mods, apps and guides made by MonoLinux users, and a place to ask for help.</p>
+    </div>
+
+    <div id="demo" style="margin-bottom:20px"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+      <div id="userbox"></div>
+      <button class="btn btn-primary" id="new-post">＋ New post</button>
+    </div>
+
+    <section id="new" hidden style="padding:0 0 30px">
+      <div class="card card-glow">
+        <h2 style="margin:0 0 4px;font-size:1.4rem">Share something</h2>
+        <p class="muted" style="margin:0">Post a mod or remix of MonoLinux, an app you made, a guide, or ask for help.</p>
+        <form id="post-form" autocomplete="off">
+          <label for="f-cat">What is it?</label>
+          <select id="f-cat" name="category"></select>
+
+          <label for="f-title">Title</label>
+          <input id="f-title" type="text" name="title" maxlength="120" required placeholder="e.g. MonoLinux Retro: a CRT-style theme and boot screen">
+
+          <label for="f-sum">Short description <span class="hint">(shows in the list)</span></label>
+          <input id="f-sum" type="text" name="summary" maxlength="300" placeholder="One or two sentences">
+
+          <label for="f-link">Link <span class="hint">(optional: download, GitHub, website)</span></label>
+          <input id="f-link" type="url" name="link" maxlength="500" placeholder="https://…">
+
+          <label for="f-body">Details <span class="hint">(**bold**, *italic*, `code`, ``` code blocks ```, - lists, [links](https://…))</span></label>
+          <textarea id="f-body" name="body" maxlength="20000" placeholder="What did you change? How do people install it? What does it need?"></textarea>
+          <div id="preview" class="post-body card" hidden style="min-height:120px"></div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+            <button class="btn btn-primary" type="submit">Publish</button>
+            <button class="btn" type="button" id="preview-btn">Preview</button>
+            <button class="btn" type="button" id="cancel-post" style="margin-left:auto">Cancel</button>
+          </div>
+          <p class="muted" style="font-size:.82rem;margin:14px 0 0">Be kind, no malware, and only share things you're allowed to share. Posts that break this get removed.</p>
+        </form>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search posts…" aria-label="Search posts">
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="post-list" id="posts"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script>if (MONO.supabaseUrl) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script>');</script>
+  <script src="js/site.js"></script>
+  <script src="js/community.js"></script>
+</body>
+</html>

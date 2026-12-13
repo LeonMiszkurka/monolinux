@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MonoLinux Wiki</title>
+  <meta name="description" content="Guides and help for MonoLinux: commands, apps, MonoStore, containers, Steam, Wi-Fi, the Arduino UNO Q and more.">
+  <meta name="theme-color" content="#0c0e1a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wiki-article { display: none; }
+    .wiki-article.active { display: block; animation: fade 0.25s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .crumbs { font-size: 0.85rem; color: var(--dim); margin-bottom: 14px; }
+    .crumbs a { color: var(--muted); }
+    .wiki-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 50px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .wiki-nav a { flex: 1; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); }
+    .wiki-nav a:hover { border-color: var(--line-2); background: var(--panel); text-decoration: none; }
+    .wiki-nav a small { display: block; color: var(--dim); font-size: 0.78rem; }
+    .wiki-nav a.next { text-align: right; }
+    .no-results { color: var(--dim); font-size: 0.9rem; padding: 6px 10px; display: none; }
+  </style>
+</head>
+<body data-page="wiki">
+  <header id="site-header"></header>
+
+  <main class="wrap">
+    <div class="docs">
+      <aside class="sidebar" aria-label="Wiki pages">
+        <input class="search" type="search" id="wiki-search" placeholder="Search the wiki…" aria-label="Search the wiki">
+        <div id="wiki-links">
+          <h4>Getting started</h4>
+          <a href="#welcome">Welcome</a>
+          <a href="#first-steps">Your first steps</a>
+          <a href="#commands">Commands</a>
+          <h4>Apps</h4>
+          <a href="#packages">Installing software (apk)</a>
+          <a href="#monostore">MonoStore</a>
+          <a href="#flatpak">Flathub apps</a>
+          <a href="#containers">Linux containers</a>
+          <a href="#deb">.deb files</a>
+          <a href="#steam">Steam and games</a>
+          <h4>System</h4>
+          <a href="#desktop">The Desktop edition</a>
+          <a href="#wifi">Wi-Fi and network</a>
+          <a href="#users">Users and doas</a>
+          <a href="#unoq">Arduino UNO Q</a>
+          <h4>Help</h4>
+          <a href="#troubleshooting">Troubleshooting</a>
+          <a href="#faq">FAQ</a>
+          <h4>Make MonoLinux</h4>
+          <a href="#building">Build it yourself</a>
+          <a href="#contributing">Contributing</a>
+        </div>
+        <div class="no-results" id="no-results">Nothing found.</div>
+      </aside>
+
+      <div class="prose" id="wiki">
+
+        <article class="wiki-article" data-id="welcome" data-keywords="intro about what is alpine">
+          <h1>Welcome to the <span class="grad-text">MonoLinux</span> wiki</h1>
+          <p class="lead">Everything you need to know to use, customise and build MonoLinux.</p>
+          <p>MonoLinux is a small, friendly Linux system built on <a href="https://alpinelinux.org" target="_blank" rel="noopener">Alpine Linux</a>. That means it uses Alpine's package manager (<code>apk</code>), its musl C library and its OpenRC service system, wrapped in MonoLinux's own setup, tools and look.</p>
+          <div class="grid grid-2" style="margin:24px 0">
+            <a class="card" href="#first-steps"><div class="icon">👣</div><h3>Your first steps</h3><p>Just installed? Start here.</p></a>
+            <a class="card" href="#commands"><div class="icon">⌨️</div><h3>Commands</h3><p>The commands you'll use most.</p></a>
+            <a class="card" href="#monostore"><div class="icon">🛍️</div><h3>Getting apps</h3><p>MonoStore, Flathub, containers.</p></a>
+            <a class="card" href="#troubleshooting"><div class="icon">🧰</div><h3>Troubleshooting</h3><p>Fix common problems.</p></a>
+          </div>
+          <p>Can't find something? <a href="community.html">Ask in the community</a>, or write a guide there yourself.</p>
+        </article>
+
+        <article class="wiki-article" data-id="first-steps" data-keywords="login start beginner new">
+          <h1>Your first steps</h1>
+          <p class="lead">You've installed MonoLinux. Here's what to do next.</p>
+          <h2>1. Log in</h2>
+          <p>Type the username and password you made during setup. On the Desktop edition the desktop starts by itself after you log in on the first screen.</p>
+          <h2>2. Look around</h2>
+          <div class="code"><pre><span class="p">$ </span>sysinfo</pre></div>
+          <p>This shows your MonoLinux version, kernel, memory, disk and more.</p>
+          <h2>3. Update</h2>
+          <div class="code"><pre><span class="p">$ </span>doas apk update
+<span class="p">$ </span>doas apk upgrade</pre></div>
+          <p><code>doas</code> runs a command as administrator, like <code>sudo</code> on other systems. It asks for <b>your</b> password.</p>
+          <h2>4. Install something</h2>
+          <div class="code"><pre><span class="p">$ </span>doas apk add fastfetch
+<span class="p">$ </span>fastfetch</pre></div>
+          <h2>5. Have fun</h2>
+          <div class="code"><pre><span class="p">$ </span>doom</pre></div>
+          <p>Downloads and starts Freedoom, a free game that runs on the Doom engine.</p>
+        </article>
+
+        <article class="wiki-article" data-id="commands" data-keywords="terminal shell cli cheat sheet sysinfo doom">
+          <h1>Commands</h1>
+          <p class="lead">A cheat sheet for the terminal.</p>
+          <h2>MonoLinux commands</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>sysinfo</code></td><td>Shows information about your system.</td></tr>
+              <tr><td><code>doom</code> / <code>doom 2</code></td><td>Plays Freedoom Phase 1 / Phase 2 (internet needed the first time).</td></tr>
+              <tr><td><code>monostore</code></td><td>Opens the MonoStore app store (Desktop edition).</td></tr>
+              <tr><td><code>mono-deb file.deb</code></td><td>Installs a <code>.deb</code> file in an Ubuntu container. <a href="#deb">More</a></td></tr>
+              <tr><td><code>mono-steam-arm setup</code></td><td>Sets up Steam on ARM computers (experimental). <a href="#steam">More</a></td></tr>
+            </tbody>
+          </table></div>
+          <h2>Everyday Linux commands</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>ls</code></td><td>List files in this folder</td></tr>
+              <tr><td><code>cd folder</code></td><td>Go into a folder (<code>cd ..</code> goes back up)</td></tr>
+              <tr><td><code>nano file.txt</code></td><td>Edit a text file (<kbd>Ctrl</kbd>+<kbd>O</kbd> save, <kbd>Ctrl</kbd>+<kbd>X</kbd> quit)</td></tr>
+              <tr><td><code>cp</code> / <code>mv</code> / <code>rm</code></td><td>Copy / move or rename / delete</td></tr>
+              <tr><td><code>htop</code></td><td>See what's running and how much memory it uses</td></tr>
+              <tr><td><code>ip addr</code></td><td>Show your IP address</td></tr>
+              <tr><td><code>doas reboot</code> / <code>doas poweroff</code></td><td>Restart / turn off</td></tr>
+            </tbody>
+          </table></div>
+        </article>
+
+        <article class="wiki-article" data-id="packages" data-keywords="apk install remove search update upgrade package">
+          <h1>Installing software (apk)</h1>
+          <p class="lead">MonoLinux uses Alpine's package manager, <code>apk</code>. It's fast and simple.</p>
+          <div class="code"><pre><span class="c"># search for something</span>
+<span class="p">$ </span>apk search firefox
+<span class="c"># install it</span>
+<span class="p">$ </span>doas apk add firefox
+<span class="c"># remove it</span>
+<span class="p">$ </span>doas apk del firefox
+<span class="c"># update everything</span>
+<span class="p">$ </span>doas apk update &amp;&amp; doas apk upgrade</pre></div>
+          <p>You can browse every available package at <a href="https://pkgs.alpinelinux.org" target="_blank" rel="noopener">pkgs.alpinelinux.org</a>.</p>
+          <blockquote>Alpine uses <b>musl</b> instead of glibc, so some programs made for Ubuntu don't run directly. For those, use <a href="#flatpak">Flathub</a> or a <a href="#containers">container</a>.</blockquote>
+        </article>
+
+        <article class="wiki-article" data-id="monostore" data-keywords="app store gui install apps">
+          <h1>MonoStore</h1>
+          <p class="lead">The MonoLinux app store, on the Desktop edition.</p>
+          <p>Open <b>MonoStore</b> from the dock or the app menu. Apps are sorted into categories. Click <b>Install</b> and MonoStore does the rest.</p>
+          <ul>
+            <li><b>MonoLinux apps</b> come from Alpine's packages.</li>
+            <li><b>Flathub apps</b> are installed with Flatpak, just for your user. See <a href="#flatpak">Flathub apps</a>.</li>
+            <li><b>Linux boxes</b> let you run another distro, like Ubuntu or Arch, inside MonoLinux. See <a href="#containers">Linux containers</a>.</li>
+          </ul>
+          <p>You can also start it from a terminal with <code>monostore</code>.</p>
+        </article>
+
+        <article class="wiki-article" data-id="flatpak" data-keywords="flathub flatpak sandbox apps">
+          <h1>Flathub apps</h1>
+          <p class="lead">Flathub has thousands of desktop apps that work on any Linux, including MonoLinux.</p>
+          <p>The easiest way is MonoStore. From a terminal:</p>
+          <div class="code"><pre><span class="p">$ </span>flatpak install --user flathub org.mozilla.firefox
+<span class="p">$ </span>flatpak run org.mozilla.firefox</pre></div>
+          <p>Find app IDs at <a href="https://flathub.org" target="_blank" rel="noopener">flathub.org</a>. Some apps are only made for Intel/AMD computers and won't show up on ARM.</p>
+        </article>
+
+        <article class="wiki-article" data-id="containers" data-keywords="distrobox podman ubuntu arch fedora box">
+          <h1>Linux containers</h1>
+          <p class="lead">Run another Linux distro inside MonoLinux with distrobox.</p>
+          <p>A "box" is a full Ubuntu, Debian, Fedora or Arch system that shares your home folder and your screen. Apps from the box can show up in your menu.</p>
+          <div class="code"><pre><span class="c"># make an Ubuntu box and go inside</span>
+<span class="p">$ </span>distrobox create -n ubuntu -i docker.io/library/ubuntu:24.04
+<span class="p">$ </span>distrobox enter ubuntu
+<span class="c"># now you're in Ubuntu: use apt as usual</span>
+<span class="p">$ </span>sudo apt install neofetch</pre></div>
+          <p>MonoStore can create boxes for you too. Type <code>exit</code> to leave a box.</p>
+        </article>
+
+        <article class="wiki-article" data-id="deb" data-keywords="deb ubuntu debian install package">
+          <h1>.deb files</h1>
+          <p class="lead">Got an app that only comes as a <code>.deb</code> file for Ubuntu or Debian? MonoLinux can install it.</p>
+          <div class="code"><pre><span class="p">$ </span>mono-deb ~/Downloads/someapp.deb</pre></div>
+          <p>The first time, this creates an Ubuntu box (a few hundred MB download). The app is installed in that box and added to the MonoLinux menu. On the desktop you can also just double-click the <code>.deb</code> file.</p>
+        </article>
+
+        <article class="wiki-article" data-id="steam" data-keywords="steam games fex arm gaming freedoom doom">
+          <h1>Steam and games</h1>
+          <h2>Freedoom</h2>
+          <div class="code"><pre><span class="p">$ </span>doom</pre></div>
+          <p>Quit with <kbd>Esc</kbd> → Quit Game → <kbd>Y</kbd>.</p>
+          <h2>Steam on Intel/AMD</h2>
+          <p>Install Steam from Flathub in MonoStore.</p>
+          <h2>Steam on ARM <span class="badge badge-amber">Experimental</span></h2>
+          <p>Steam is made for Intel/AMD, so on ARM computers (like Apple Silicon in a VM) MonoLinux runs it through the <b>FEX</b> translator inside an Ubuntu box.</p>
+          <div class="code"><pre><span class="p">$ </span>mono-steam-arm setup    <span class="c"># install (about 2 GB)</span>
+<span class="p">$ </span>mono-steam-arm run      <span class="c"># start Steam</span>
+<span class="p">$ </span>mono-steam-arm remove   <span class="c"># remove it again</span></pre></div>
+          <p>Expect it to be slow, and many games won't run well. It's a fun experiment, not a gaming setup.</p>
+        </article>
+
+        <article class="wiki-article" data-id="desktop" data-keywords="xfce desktop gui dock panel theme">
+          <h1>The Desktop edition</h1>
+          <p class="lead">A clean XFCE desktop with a top bar and a dock.</p>
+          <ul>
+            <li><b>Top bar:</b> app menu, clock, sound and network.</li>
+            <li><b>Dock:</b> your favourite apps. Right-click an app to pin it.</li>
+            <li><b>Terminal:</b> <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>.</li>
+            <li><b>Sound</b> uses PipeWire; <b>networking</b> uses NetworkManager.</li>
+          </ul>
+          <p>Picked Console during setup but want the desktop now? For now the easiest way is to install again and pick Desktop. A one-command switch is planned.</p>
+        </article>
+
+        <article class="wiki-article" data-id="wifi" data-keywords="wifi wireless network internet ethernet ip">
+          <h1>Wi-Fi and network</h1>
+          <p class="lead">Setup connects you, but here's how to change it later.</p>
+          <h2>Desktop edition</h2>
+          <p>Click the network icon in the top bar and pick a network. From a terminal:</p>
+          <div class="code"><pre><span class="p">$ </span>nmcli device wifi list
+<span class="p">$ </span>nmcli device wifi connect "MyNetwork" --ask</pre></div>
+          <h2>Console edition</h2>
+          <p>Wi-Fi is handled by <code>wpa_supplicant</code>. Add a network like this, replacing <code>wlan0</code> with your Wi-Fi device from <code>ip link</code>:</p>
+          <div class="code"><pre><span class="p">$ </span>wpa_passphrase "MyNetwork" "my-password" | doas tee -a /etc/wpa_supplicant/wpa_supplicant.conf
+<span class="p">$ </span>doas rc-service wpa_supplicant restart</pre></div>
+          <h2>Find your IP address</h2>
+          <div class="code"><pre><span class="p">$ </span>ip addr</pre></div>
+          <p>Use it to connect from another computer with <code>ssh yourname@&lt;ip&gt;</code>.</p>
+        </article>
+
+        <article class="wiki-article" data-id="users" data-keywords="user password doas sudo root admin account">
+          <h1>Users and doas</h1>
+          <p><code>doas</code> is MonoLinux's version of <code>sudo</code>: it runs one command as administrator. Only users in the <code>wheel</code> group can use it.</p>
+          <div class="code"><pre><span class="c"># change your password</span>
+<span class="p">$ </span>passwd
+<span class="c"># add a new user, and make them an administrator</span>
+<span class="p">$ </span>doas adduser alex
+<span class="p">$ </span>doas addgroup alex wheel</pre></div>
+          <p>Forgot your password? Log in as <code>root</code> with the root password from setup and run <code>passwd yourname</code>.</p>
+        </article>
+
+        <article class="wiki-article" data-id="unoq" data-keywords="arduino uno q board qualcomm edl flash serial usb">
+          <h1>MonoLinux on the Arduino UNO Q <span class="badge badge-amber">Experimental</span></h1>
+          <p class="lead">The UNO Q is an Arduino with a real Linux computer on board, and MonoLinux runs on it.</p>
+          <h2>What works</h2>
+          <ul>
+            <li>Boots with Arduino's own kernel and firmware</li>
+            <li>Setup over the USB-C cable, including Wi-Fi</li>
+            <li>Compressed memory (zram) so 2 GB goes further</li>
+            <li>The storage grows to fill the board on first boot</li>
+            <li>SSH, Python and everything from the Console edition</li>
+          </ul>
+          <h2>Talking to the board</h2>
+          <p>Over the USB-C cable, from a Mac or Linux computer:</p>
+          <div class="code"><pre><span class="p">$ </span>screen /dev/tty.usbmodem* 115200</pre></div>
+          <p>On Windows use PuTTY with the board's COM port at 115200. Once Wi-Fi is set up, use <code>ssh</code> instead.</p>
+          <h2>Known limits</h2>
+          <ul>
+            <li>The LED matrix and the board's microcontroller aren't used by MonoLinux yet.</li>
+            <li>The Desktop edition works but is slow with 2 GB of memory.</li>
+          </ul>
+          <p>Install steps are in the <a href="install.html#unoq">install guide</a>.</p>
+        </article>
+
+        <article class="wiki-article" data-id="troubleshooting" data-keywords="help problem error fix broken boot black screen">
+          <h1>Troubleshooting</h1>
+          <h2>It boots into setup again after installing</h2>
+          <p>The install ISO is still attached. Remove it from the VM's CD drive, or unplug the USB stick.</p>
+          <h2>Black screen or a firmware shell in a VM</h2>
+          <p>Make sure the VM boots with UEFI and the ISO is attached. In UTM, check the boot order.</p>
+          <h2>"Permission denied"</h2>
+          <p>Put <code>doas</code> in front of the command. If doas says you're not allowed, your user isn't in the <code>wheel</code> group: see <a href="#users">Users and doas</a>.</p>
+          <h2>No internet</h2>
+          <div class="code"><pre><span class="p">$ </span>ip addr                      <span class="c"># do you have an IP address?</span>
+<span class="p">$ </span>ping -c 3 1.1.1.1            <span class="c"># can you reach the internet?</span>
+<span class="p">$ </span>ping -c 3 alpinelinux.org    <span class="c"># does name lookup work?</span></pre></div>
+          <p>If the first ping works but the second doesn't, it's a DNS problem. Check <code>/etc/resolv.conf</code>.</p>
+          <h2>An app doesn't start</h2>
+          <p>Run it from a terminal to see the error message, then <a href="community.html">post it in the community</a> under Help.</p>
+        </article>
+
+        <article class="wiki-article" data-id="faq" data-keywords="question faq free safe why">
+          <h1>FAQ</h1>
+          <h3>Is MonoLinux free?</h3>
+          <p>Yes.</p>
+          <h3>Why Alpine?</h3>
+          <p>It's tiny, fast, secure and simple to understand, which makes it a great base for a friendly system.</p>
+          <h3>Can I install it next to Windows?</h3>
+          <p>Not yet. Use a virtual machine or a spare computer.</p>
+          <h3>Can I run Windows apps?</h3>
+          <p>Not out of the box. Many Windows programs have Linux versions on Flathub.</p>
+          <h3>Is the Arduino UNO Q edition stable?</h3>
+          <p>It's experimental. It works, but expect rough edges.</p>
+          <h3>How do I share a mod or an app I made?</h3>
+          <p>Post it in the <a href="community.html">community</a>!</p>
+        </article>
+
+        <article class="wiki-article" data-id="building" data-keywords="build source iso package developer make">
+          <h1>Build it yourself</h1>
+          <p class="lead">MonoLinux is built from the official Alpine ISO plus MonoLinux's own files.</p>
+          <div class="code"><pre><span class="c"># ISO for this computer's CPU (Apple Silicon → aarch64)</span>
+<span class="p">$ </span>./package.sh
+<span class="c"># ISO for Intel/AMD PCs</span>
+<span class="p">$ </span>ARCH=x86_64 ./package.sh
+<span class="c"># Arduino UNO Q image</span>
+<span class="p">$ </span>./package-unoq.sh</pre></div>
+          <ul>
+            <li><code>os/overlay/</code> holds MonoLinux's files: setup, tools, the desktop look.</li>
+            <li><code>os/overlay/usr/local/sbin/mono-setup</code> is the setup program.</li>
+            <li><code>os/boards/unoq/</code> holds the Arduino UNO Q parts.</li>
+            <li>The result lands in <code>build/</code>.</li>
+          </ul>
+        </article>
+
+        <article class="wiki-article" data-id="contributing" data-keywords="help contribute mod share discord">
+          <h1>Contributing</h1>
+          <p>There are lots of ways to help:</p>
+          <ul>
+            <li><b>Share</b> your mods, apps and guides in the <a href="community.html">community</a>.</li>
+            <li><b>Report bugs</b> with as much detail as you can: what you did, what you expected, what happened.</li>
+            <li><b>Help others</b> in the Help section of the community.</li>
+            <li><b>Improve this wiki</b>: post a guide, and good ones may be added here.</li>
+          </ul>
+        </article>
+
+        <nav class="wiki-nav" id="wiki-nav" aria-label="Previous and next page"></nav>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    (function () {
+      const articles = [...document.querySelectorAll(".wiki-article")];
+      const links = [...document.querySelectorAll("#wiki-links a")];
+      const nav = document.getElementById("wiki-nav");
+      const titleOf = (a) => a.querySelector("h1").textContent.replace("Experimental", "").trim();
+
+      function show(id, scroll) {
+        const i = Math.max(0, articles.findIndex((a) => a.dataset.id === id));
+        articles.forEach((a, j) => a.classList.toggle("active", j === i));
+        links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + articles[i].dataset.id));
+        const prev = articles[i - 1], next = articles[i + 1];
+        nav.innerHTML =
+          (prev ? `<a href="#${prev.dataset.id}"><small>← Previous</small>${Mono.esc(titleOf(prev))}</a>` : "<span></span>") +
+          (next ? `<a class="next" href="#${next.dataset.id}"><small>Next →</small>${Mono.esc(titleOf(next))}</a>` : "<span></span>");
+        document.title = titleOf(articles[i]) + " · MonoLinux Wiki";
+        if (scroll) scrollTo({ top: 0 });
+      }
+      addEventListener("hashchange", () => show(location.hash.slice(1), true));
+      show(location.hash.slice(1), false);
+
+      // search: match link text, article text and keywords
+      const search = document.getElementById("wiki-search");
+      const none = document.getElementById("no-results");
+      search.addEventListener("input", () => {
+        const q = search.value.trim().toLowerCase();
+        let any = false;
+        links.forEach((l) => {
+          const art = document.querySelector(`[data-id="${l.getAttribute("href").slice(1)}"]`);
+          const hay = (l.textContent + " " + (art.dataset.keywords || "") + " " + art.textContent).toLowerCase();
+          const hit = !q || hay.includes(q);
+          l.style.display = hit ? "" : "none";
+          any = any || hit;
+        });
+        document.querySelectorAll("#wiki-links h4").forEach((h) => {
+          let n = h.nextElementSibling, vis = false;
+          while (n && n.tagName === "A") { if (n.style.display !== "none") vis = true; n = n.nextElementSibling; }
+          h.style.display = vis ? "" : "none";
+        });
+        none.style.display = any ? "none" : "block";
+      });
+      search.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { const first = links.find((l) => l.style.display !== "none"); if (first) location.hash = first.getAttribute("href"); }
+      });
+    })();
+  </script>
+</body>
+</html>

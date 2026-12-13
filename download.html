@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download MonoLinux</title>
+  <meta name="description" content="Download MonoLinux for ARM, Intel/AMD PCs or the Arduino UNO Q.">
+  <meta name="theme-color" content="#0c0e1a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="download">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-head wrap">
+      <h1>Download <span class="grad-text">MonoLinux</span></h1>
+      <p>Pick the file for your computer. Every download includes both the Console and Desktop editions; setup lets you choose.</p>
+    </div>
+
+    <section style="padding-top:20px">
+      <div class="wrap">
+        <div class="grid grid-3" id="downloads"></div>
+
+        <div class="notice info" style="margin-top:28px">
+          <strong>Not sure which one?</strong> Mac with an M1, M2, M3 or M4 chip: <b>ARM</b>. Most Windows PCs and laptops: <b>PC (Intel/AMD)</b>. Arduino UNO Q board: <b>Arduino UNO Q</b>.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Which edition?</div>
+          <h2>Console vs Desktop</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th></th><th>Console</th><th>Desktop</th></tr></thead>
+            <tbody>
+              <tr><td>Looks like</td><td>A terminal</td><td>XFCE desktop with a top bar and a dock</td></tr>
+              <tr><td>Memory (recommended)</td><td>512 MB</td><td>2 GB</td></tr>
+              <tr><td>Disk (recommended)</td><td>2 GB</td><td>8 GB</td></tr>
+              <tr><td>Internet during setup</td><td>Not needed</td><td>Needed (downloads the desktop)</td></tr>
+              <tr><td>App store</td><td>Use <code>apk add</code></td><td>MonoStore + Flathub</td></tr>
+              <tr><td>Good for</td><td>Learning, servers, old PCs, small boards</td><td>Everyday use, apps, games</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Safety</div>
+          <h2>Check your download</h2>
+          <p>Each file has a SHA-256 checksum. If yours matches, the file arrived complete and unchanged.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 style="margin-top:0">macOS / Linux</h3>
+            <div class="code"><pre><span class="p">$ </span>shasum -a 256 monolinux-0.2-aarch64.iso</pre></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Windows (PowerShell)</h3>
+            <div class="code"><pre><span class="p">&gt; </span>Get-FileHash monolinux-0.2-x86_64.iso</pre></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="cta">
+          <h2>Downloaded it?</h2>
+          <p>The install guide shows you how to start MonoLinux in a virtual machine, on a real PC or on the Arduino UNO Q.</p>
+          <div class="actions"><a class="btn btn-primary btn-lg" href="install.html">Open the install guide</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    (function () {
+      const { esc } = Mono;
+      document.getElementById("downloads").innerHTML = MONO.downloads.map((d) => `
+        <div class="card card-glow dl-card">
+          <div class="top">
+            <div class="icon">${esc(d.icon)}</div>
+            <div><h3>${esc(d.name)}</h3><div class="sub">${esc(d.sub)}</div></div>
+          </div>
+          ${d.badge ? `<span class="badge badge-amber">${esc(d.badge)}</span>` : ""}
+          <dl>
+            <dt>File</dt><dd><code>${esc(d.file)}</code></dd>
+            <dt>CPU</dt><dd>${esc(d.arch)}</dd>
+            <dt>Boots with</dt><dd>${esc(d.boot)}</dd>
+            <dt>Size</dt><dd>${esc(d.size)}</dd>
+          </dl>
+          ${d.sha256 ? `<div class="hash" title="SHA-256">sha256: ${esc(d.sha256)}</div>` : ""}
+          ${d.url
+            ? `<a class="btn btn-primary" href="${esc(d.url)}" download>Download</a>`
+            : `<button class="btn" disabled>Coming soon</button>`}
+          <a href="install.html#${esc(d.id === "unoq" ? "unoq" : d.id === "x86_64" ? "pc" : "vm")}" style="font-size:.9rem">How to install →</a>
+        </div>`).join("");
+    })();
+  </script>
+</body>
+</html>
