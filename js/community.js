@@ -59,7 +59,7 @@
       onAuth(cb) { listeners.push(cb); },
       async isAdmin() { return false; },
       async signIn(provider) {
-        const u = { id: "demo-user", name: provider === "discord" ? "You (demo, Discord)" : "You (demo, Google)", avatar: "" };
+        const u = { id: "demo-user", name: `You (demo, ${providerName(provider)})`, avatar: "" };
         localStorage.setItem(UKEY, JSON.stringify(u));
         listeners.forEach((cb) => cb(u));
       },
@@ -102,6 +102,23 @@
 
   const googleIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>';
 
+  // Supabase provider id -> button name. Anything not listed just gets its id with a capital letter.
+  const PROVIDER_NAMES = {
+    discord: "Discord", google: "Google", github: "GitHub", gitlab: "GitLab", bitbucket: "Bitbucket",
+    apple: "Apple", azure: "Microsoft", twitch: "Twitch", twitter: "X (Twitter)", x: "X (Twitter)",
+    facebook: "Facebook", spotify: "Spotify", slack_oidc: "Slack", linkedin_oidc: "LinkedIn",
+    notion: "Notion", figma: "Figma", zoom: "Zoom", kakao: "Kakao",
+  };
+  const providerName = (id) => PROVIDER_NAMES[id] || id.charAt(0).toUpperCase() + id.slice(1);
+  function providerButtons() {
+    const list = (window.MONO.providers && window.MONO.providers.length) ? window.MONO.providers : ["discord"];
+    return list.map((raw) => {
+      const id = String(raw).toLowerCase().replace(/[^a-z0-9_]/g, "");
+      const icon = id === "discord" ? window.Mono.discordIcon : id === "google" ? googleIcon : "";
+      return `<button class="btn btn-${id}" data-provider="${id}">${icon} Continue with ${esc(providerName(id))}</button>`;
+    }).join("\n          ");
+  }
+
   function signInModal() {
     let back = document.getElementById("signin");
     if (!back) {
@@ -113,8 +130,7 @@
           <img src="assets/logo.svg" alt="" width="54" height="54" style="margin:0 auto 14px">
           <h3 id="signin-title">Sign in to MonoLinux</h3>
           <p>Post your mods, apps and guides, or ask for help.</p>
-          <button class="btn btn-discord" data-provider="discord">${window.Mono.discordIcon} Continue with Discord</button>
-          ${(window.MONO.providers || ["discord"]).includes("google") ? `<button class="btn btn-google" data-provider="google">${googleIcon} Continue with Google</button>` : ""}
+          ${providerButtons()}
           <button class="btn" data-close>Cancel</button>
           <p class="small">${api.demo ? "Demo mode: nothing leaves your browser." : "We only get your name and profile picture."}</p>
         </div>`;

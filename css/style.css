@@ -719,3 +719,12 @@ label .hint { font-weight: 400; color: var(--dim); }
 /* buttons inside the nav keep their own colours */
 .nav a.btn-primary, .nav a.btn-primary:hover { color: #10101c; background: var(--grad); }
 .nav a.btn-discord, .nav a.btn-discord:hover { color: #fff; background: #5865f2; }
+
+/* Extra sign-in buttons (brand colours) */
+.btn-github { background: #24292f; border-color: #57606a; color: #fff; }
+.btn-gitlab { background: #fc6d26; border-color: #fc6d26; color: #fff; }
+.btn-twitch { background: #9146ff; border-color: #9146ff; color: #fff; }
+.btn-apple, .btn-x, .btn-twitter { background: #000; border-color: #444; color: #fff; }
+.btn-azure { background: #2f2f2f; border-color: #555; color: #fff; }
+.btn-facebook { background: #1877f2; border-color: #1877f2; color: #fff; }
+.btn-spotify { background: #1db954; border-color: #1db954; color: #000; }
