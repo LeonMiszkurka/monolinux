@@ -114,7 +114,7 @@
           <h3 id="signin-title">Sign in to MonoLinux</h3>
           <p>Post your mods, apps and guides, or ask for help.</p>
           <button class="btn btn-discord" data-provider="discord">${window.Mono.discordIcon} Continue with Discord</button>
-          <button class="btn btn-google" data-provider="google">${googleIcon} Continue with Google</button>
+          ${(window.MONO.providers || ["discord"]).includes("google") ? `<button class="btn btn-google" data-provider="google">${googleIcon} Continue with Google</button>` : ""}
           <button class="btn" data-close>Cancel</button>
           <p class="small">${api.demo ? "Demo mode: nothing leaves your browser." : "We only get your name and profile picture."}</p>
         </div>`;
