@@ -13,7 +13,8 @@ window.MONO = {
   supabaseUrl: "https://ztlyivwfkydzqqaoahxt.supabase.co",
   supabaseAnonKey: "sb_publishable__LgZ_-H2MnXKgOqNfKvqWA_O_w_IPVp",
   // Sign-in buttons to show. Add "google" once Google is set up in Supabase.
-  providers: ["discord"],
+  providers: ["discord", "github"],
+ 
 
   // Downloads. url: where the file is hosted (e.g. a GitHub release). Empty = "coming soon".
   downloads: [
