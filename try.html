@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try MonoLinux in your browser</title>
+  <meta name="description" content="Run MonoLinux in your browser. Nothing to install: pick Console or Desktop, try apps, and download a save of your setup.">
+  <meta name="theme-color" content="#0c0e1a">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=202612151200">
+</head>
+<body data-page="try">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="page-head wrap">
+      <h1>Try <span class="grad-text">MonoLinux</span> in your browser</h1>
+      <p>A real MonoLinux running right here on this page. Nothing gets installed on your computer.</p>
+    </div>
+
+    <section style="padding-top:10px">
+      <div class="wrap">
+        <div class="try-shell" id="try-shell">
+          <div class="try-bar">
+            <div class="try-status"><span class="try-dot" id="try-dot"></span><span id="try-status">Not started</span></div>
+            <div class="try-actions">
+              <button class="btn btn-sm" id="try-save" disabled title="Download a file with your apps and settings">⬇ Download save</button>
+              <label class="btn btn-sm" id="try-load-label" title="Put a saved setup back">⬆ Load save<input type="file" id="try-load" accept=".json,application/json" hidden></label>
+              <button class="btn btn-sm" id="try-full" disabled title="Full screen">⛶ Full screen</button>
+              <button class="btn btn-sm" id="try-restart" disabled title="Start over">↻ Restart</button>
+            </div>
+          </div>
+          <div class="try-progress" id="try-progress" hidden><div id="try-progress-fill"></div></div>
+          <div class="try-screen-wrap">
+            <div id="try-screen" class="try-screen">
+              <div class="try-text"></div>
+              <canvas style="display:none"></canvas>
+            </div>
+            <div class="try-start" id="try-start">
+              <img src="assets/logo.svg" alt="" width="64" height="64">
+              <h2>Start MonoLinux</h2>
+              <p>Pick <b>Console</b> or <b>Desktop</b> on the first screen.</p>
+              <button class="btn btn-primary btn-lg" id="try-go">▶ Start</button>
+              <p class="try-small" id="try-size">Downloads about 15 MB to start. Works best in Chrome, Edge or Firefox on a computer.</p>
+            </div>
+          </div>
+          <div class="try-hint" id="try-hint">Click the screen to type. On the Desktop, the mouse is captured: press <kbd>Esc</kbd> to get it back.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="kicker">Console</div>
+            <h3>Fast</h3>
+            <p>A MonoLinux terminal. Install apps with <code>apk add nethack</code> (or cmatrix, sl, vim, btop), and type <code>exit</code> to go back to the menu.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Desktop</div>
+            <h3>Slow, but the real thing</h3>
+            <p>The XFCE desktop with the top bar, the dock and MonoStore. Your browser is pretending to be a whole PC, so give the first start a few minutes.</p>
+          </div>
+          <div class="card">
+            <div class="kicker">Save file</div>
+            <h3>Take your setup with you</h3>
+            <p><b>Download save</b> makes a small file listing your apps and settings. Load it here later, or on a real MonoLinux with <code>mono-restore monolinux-save.json</code>, and it downloads anything that's missing.</p>
+          </div>
+        </div>
+
+        <div class="notice info" style="margin-top:28px">
+          <strong>Good to know:</strong> everything runs on your computer, in this tab. Closing or reloading the page starts over, so download a save first.
+          The browser version is 32-bit, has no sound, and can only download the apps listed above (it has no full internet).
+          For the full experience, <a href="download.html">download MonoLinux</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/config.js?v=202612151200"></script>
+  <script src="js/site.js?v=202612151200"></script>
+  <script src="js/try.js?v=202612151200"></script>
+</body>
+</html>

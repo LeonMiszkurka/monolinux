@@ -16,6 +16,10 @@ window.MONO = {
   providers: ["discord", "github", "gitlab"],
  
 
+  // "Try MonoLinux" in the browser (try.html): where the VM files are online
+  // (made with os/try/build-try.sh, in the monolinux-try repo). Empty = page says "not set up".
+  tryUrl: "https://leonmiszkurka.github.io/monolinux-try/",
+
   // Downloads. url: where the file is hosted (e.g. a GitHub release). Empty = "coming soon".
   downloads: [
     {

@@ -12,6 +12,7 @@
   const links = [
     ["index", "index.html", "Home"],
     ["download", "download.html", "Download"],
+    ["try", "try.html", "Try it"],
     ["install", "install.html", "Install"],
     ["wiki", "wiki.html", "Wiki"],
     ["community", "community.html", "Community"],
