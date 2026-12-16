@@ -7,7 +7,7 @@
   <meta name="description" content="How to install MonoLinux in a virtual machine, on a PC from a USB stick, or on the Arduino UNO Q.">
   <meta name="theme-color" content="#0c0e1a">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=202612151200">
+  <link rel="stylesheet" href="css/style.css?v=202612161500">
 </head>
 <body data-page="install">
   <header id="site-header"></header>
@@ -49,7 +49,7 @@
             <ol class="steps">
               <li><strong>Install UTM</strong>Get it free from <a href="https://mac.getutm.app" target="_blank" rel="noopener">mac.getutm.app</a>.</li>
               <li><strong>Create a new VM</strong>Click <b>+</b> → <b>Virtualize</b> → <b>Linux</b>.</li>
-              <li><strong>Pick the ISO</strong>Under "Boot ISO Image" choose <code>monolinux-0.2.1-aarch64.iso</code>.</li>
+              <li><strong>Pick the ISO</strong>Under "Boot ISO Image" choose <code>monolinux-0.2.3-aarch64.iso</code>.</li>
               <li><strong>Memory and disk</strong>Give it at least <b>2048 MB</b> memory and a <b>16 GB</b> disk (Console works with less).</li>
               <li><strong>Start it</strong>Press play. MonoLinux boots straight into setup. <a href="#setup">See the setup steps.</a></li>
               <li><strong>Remove the ISO after installing</strong>When setup is finished, shut down, clear the CD drive in the VM's settings, and start it again.</li>
@@ -58,7 +58,7 @@
           <div class="tab-panel" data-panel="vbox" role="tabpanel">
             <ol class="steps">
               <li><strong>Install VirtualBox</strong>Get it free from <a href="https://www.virtualbox.org" target="_blank" rel="noopener">virtualbox.org</a>.</li>
-              <li><strong>Create a new VM</strong>Click <b>New</b>, name it MonoLinux, type <b>Linux</b>, version <b>Other Linux (64-bit)</b>, and pick <code>monolinux-0.2.1-x86_64.iso</code> as the ISO image.</li>
+              <li><strong>Create a new VM</strong>Click <b>New</b>, name it MonoLinux, type <b>Linux</b>, version <b>Other Linux (64-bit)</b>, and pick <code>monolinux-0.2.3-x86_64.iso</code> as the ISO image.</li>
               <li><strong>Turn on EFI</strong>In the VM's settings → System, tick <b>Enable EFI</b> (recommended).</li>
               <li><strong>Memory and disk</strong>At least <b>2048 MB</b> memory and a <b>16 GB</b> disk.</li>
               <li><strong>Start it</strong>MonoLinux boots into setup. <a href="#setup">See the setup steps.</a></li>
@@ -82,10 +82,10 @@
         <div class="notice"><strong>This replaces everything on the board.</strong> You can always go back by flashing Arduino's official image the same way.</div>
         <ol class="steps" style="margin-top:22px">
           <li><strong>Get the flasher</strong>Download <b>arduino-flasher-cli</b> from Arduino's documentation for the UNO Q.</li>
-          <li><strong>Unpack the MonoLinux image</strong>Unpack <code>monolinux-0.2.1-unoq.tar.zst</code> into a folder. It needs about 10 GB of free space once unpacked.</li>
+          <li><strong>Unpack the MonoLinux image</strong>Unpack <code>monolinux-0.2.3-unoq.tar.zst</code> into a folder. It needs about 10 GB of free space once unpacked.</li>
           <li><strong>Put the board in flashing (EDL) mode</strong>With the board unplugged, connect the two pins marked <b>USB_BOOT</b> and <b>GND</b> on the <b>JCTL</b> header with a jumper. Plug in the USB-C cable, wait 3 seconds, then remove the jumper. Check Arduino's pinout for your board before you do this.</li>
           <li><strong>Flash it</strong>
-            <div class="code"><pre><span class="p">$ </span>./arduino-flasher-cli flash unoq ./monolinux-0.2.1-unoq</pre></div>
+            <div class="code"><pre><span class="p">$ </span>./arduino-flasher-cli flash unoq ./monolinux-0.2.3-unoq</pre></div>
             Say <b>no</b> if it asks whether to keep user data.
           </li>
           <li><strong>Connect to the board</strong>After it restarts, open a terminal on your computer and connect over the USB-C cable:
@@ -138,8 +138,8 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="js/config.js?v=202612151200"></script>
-  <script src="js/site.js?v=202612151200"></script>
-  <script src="js/docs.js?v=202612151200"></script>
+  <script src="js/config.js?v=202612161500"></script>
+  <script src="js/site.js?v=202612161500"></script>
+  <script src="js/docs.js?v=202612161500"></script>
 </body>
 </html>
