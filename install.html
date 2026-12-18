@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Install MonoLinux</title>
-  <meta name="description" content="How to install MonoLinux in a virtual machine, on a PC from a USB stick, or on the Arduino UNO Q.">
+  <meta name="description" content="How to install MonoLinux in a virtual machine, on a PC from a USB stick, on a Chromebook, or on the Arduino UNO Q.">
   <meta name="theme-color" content="#0c0e1a">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css?v=202612161900">
@@ -19,6 +19,7 @@
         <a href="#before">Before you start</a>
         <a href="#vm">In a virtual machine</a>
         <a href="#pc">On a real PC (USB stick)</a>
+        <a href="#chromebook">On a Chromebook</a>
         <a href="#unoq">On the Arduino UNO Q</a>
         <h4>Setup</h4>
         <a href="#setup">The setup, step by step</a>
@@ -33,7 +34,7 @@
 
         <h2 id="before">Before you start</h2>
         <ul>
-          <li><a href="download.html">Download</a> the right file: <b>ARM</b> for Apple Silicon Macs, <b>PC</b> for Intel/AMD computers, <b>Arduino UNO Q</b> for the board.</li>
+          <li><a href="download.html">Download</a> the right file: <b>ARM</b> for Apple Silicon Macs, <b>PC</b> for Intel/AMD computers and Intel Chromebooks, <b>Arduino UNO Q</b> for the board.</li>
           <li>For the <b>Desktop</b> edition, have an internet connection ready (cable or Wi-Fi). The Console edition installs without internet.</li>
           <li>Installing on a real disk <b>erases that disk</b>. Back up anything you need first, or use a virtual machine.</li>
         </ul>
@@ -77,6 +78,35 @@
           <li><strong>Secure Boot</strong>If the PC refuses to start it, turn off <b>Secure Boot</b> in the BIOS/UEFI settings.</li>
           <li><strong>Run setup</strong>Follow <a href="#setup">the setup steps</a>, then unplug the USB stick when it restarts.</li>
         </ol>
+
+        <h2 id="chromebook">On a Chromebook <span class="badge badge-amber">Experimental</span></h2>
+        <p>MonoLinux runs on <b>Intel Chromebooks</b> from about 2019 or newer, using the PC ISO (<code>monolinux-0.2.4-x86_64.iso</code>). It has been installed on a Lenovo Flex 3i Chromebook (Alder Lake-N) and an Intel i3 Chromebook (Raptor Lake). Chromebooks with ARM or MediaTek chips don't work.</p>
+        <div class="notice"><strong>This replaces ChromeOS and erases everything on the Chromebook.</strong> Save your files to Google Drive or a USB stick first. You can get ChromeOS back later (see the last step).</div>
+        <p style="margin-top:18px">You need: the Chromebook plugged into power, Wi-Fi, a USB stick of 2 GB or more (USB-C, or USB-A if the Chromebook has that port), and another computer to write the stick.</p>
+        <ol class="steps" style="margin-top:22px">
+          <li><strong>Write the ISO to the USB stick</strong>On your other computer, write <code>monolinux-0.2.4-x86_64.iso</code> to the stick with <a href="https://etcher.balena.io" target="_blank" rel="noopener">balenaEtcher</a> or <a href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a>, like in <a href="#pc">the PC steps</a>.</li>
+          <li><strong>Turn on Developer Mode</strong>Hold <kbd>Esc</kbd> + <kbd>Refresh ↻</kbd> and press <kbd>Power</kbd>. On the recovery screen press <kbd>Ctrl</kbd>+<kbd>D</kbd> and confirm. The Chromebook wipes itself and turns on Developer Mode. This can take a few minutes, or be quick if the Chromebook was just reset: let it finish. Then it starts ChromeOS. You're in Developer Mode when the start screen says "OS verification is off" or "You are in developer mode".</li>
+          <li><strong>Open the developer terminal</strong>On the ChromeOS welcome screen, connect to Wi-Fi (you don't need to sign in). Then press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd>, the arrow in the top row. If your keyboard has no <kbd>→</kbd> key, use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Refresh ↻</kbd>. At <code>login:</code> type <code>chronos</code> and press <kbd>Enter</kbd>. There's no password. (Type <code>chronos</code>, not <code>root</code>.)</li>
+          <li><strong>Add a boot loader that can start USB sticks</strong>Run MrChromebox's firmware utility:
+            <div class="code"><pre><span class="p">$ </span>cd; curl -LOf https://mrchromebox.tech/firmware-util.sh &amp;&amp; sudo bash firmware-util.sh</pre></div>
+            Choose <b>Install/Update RW_LEGACY Firmware</b>. When it asks to confirm, <b>type <kbd>Y</kbd> and press <kbd>Enter</kbd></b>, or nothing gets installed. Then quit the menu and run <code>sudo reboot</code>.
+            <div class="notice" style="margin-top:12px"><strong>Only pick RW_LEGACY.</strong> Don't choose "Full ROM", don't turn off write protection and don't unlock anything. If the tool shows a warning about write protection or "AllowUnverifiedRO", that's about Full ROM: ignore it, RW_LEGACY doesn't need it.</div>
+          </li>
+          <li><strong>Boot the USB stick</strong>Plug in the stick. On the "OS verification is off" / "You are in developer mode" screen, press <kbd>Ctrl</kbd>+<kbd>L</kbd>, or pick <b>Select alternate bootloader</b>. Choose <b>edk2</b> (it may also be called "RW_LEGACY"). In the edk2 menu that follows, pick the USB stick. MonoLinux starts.</li>
+          <li><strong>Run setup</strong>Follow <a href="#setup">the setup steps</a>. At the <b>Disk</b> step pick the big internal disk, usually <code>mmcblk0</code> or <code>nvme0n1</code> (often 32–256 GB). Don't pick your USB stick. When setup is done, unplug the stick.</li>
+          <li><strong>Every time you turn it on</strong>The Chromebook shows the developer mode screen at every start. Press <kbd>Ctrl</kbd>+<kbd>L</kbd> (or <b>Select alternate bootloader</b> → <b>edk2</b>) to start MonoLinux. <b>Never choose "Return to secure mode"</b> or press <kbd>Space</kbd> on that screen, unless you want ChromeOS back: it erases MonoLinux.</li>
+          <li><strong>Sound</strong>Chromebook speakers need extra drivers. After installing, run this once, then restart:
+            <div class="code"><pre><span class="p">$ </span>doas mono-chromebook-audio</pre></div>
+          </li>
+          <li><strong>Going back to ChromeOS</strong>On another computer, open Google Chrome, install the <b>Chromebook Recovery Utility</b> extension and make a recovery USB for your model (it's on the sticker underneath). Turn the Chromebook off, hold <kbd>Esc</kbd> + <kbd>Refresh ↻</kbd>, press <kbd>Power</kbd>, and plug in the recovery stick when asked. If you choose "Return to secure mode" without a recovery stick, the Chromebook can't find ChromeOS and keeps asking for one (or loops on "installing a critical update"), so make the stick first.</li>
+        </ol>
+        <h3>Chromebook problems</h3>
+        <ul>
+          <li><b>Ctrl+L does nothing, or there's only "U-Boot":</b> the firmware utility didn't finish. Go back to step 3 and run it again, and type <kbd>Y</kbd> when it asks. U-Boot can't start MonoLinux (it says "Invalid boot flag").</li>
+          <li><b>curl says "no such file or directory":</b> the download didn't work. Check Wi-Fi and run the command again.</li>
+          <li><b>Setup shows small 4 MB disks:</b> those are hidden parts of the internal chip. Pick the big one.</li>
+          <li><b>No wallpaper, or no battery icon:</b> update with <code>doas mono-update</code> (0.2.4 fixes both).</li>
+        </ul>
 
         <h2 id="unoq">On the Arduino UNO Q <span class="badge badge-amber">Experimental</span></h2>
         <p>The UNO Q edition replaces Arduino's Debian system on the board. It keeps Arduino's own kernel and firmware, so Wi-Fi and the board's hardware keep working.</p>
